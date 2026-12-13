@@ -50,7 +50,15 @@
                         <div>
                             <div class="xp-card-title">SaturnOS Beta Build (b1.0) <span class="xp-badge">x86_64</span></div>
                             <p class="xp-card-desc">Imagen del instalador completa.</p>
-                            <a class="xp-btn" href="https://www.dropbox.com/scl/fi/70bhpispnz2gmcu28agj8/SaturnOS-x86_64.iso?rlkey=dkympv85lw1jsh7c8v3xemx7r&st=6cg5mpqg&e=1&dl=">SaturnOS-x86_64.iso</a>
+                            <a class="xp-btn" href="../Source_Code/output/SaturnOS-x86_64.img">SaturnOS-x86_64.iso</a>
+                            <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #D4D0C8;">
+                                <button type="button" class="xp-btn" style="cursor: pointer;" onclick="showDailyKey()">Obtener clave de activacion del dia</button>
+                                <div id="daily-key-box" style="display: none; margin-top: 6px; padding: 6px 8px; background: #FFF; border: 1px solid #7F9DB9; border-radius: 3px; font-family: Consolas, 'Courier New', monospace; font-size: 11px; color: #0F2D59;">
+                                    <div style="font-family: Tahoma, sans-serif; font-size: 10px; color: #555; margin-bottom: 3px;">Clave oficial para <span id="daily-key-date"></span> (valida en FSE):</div>
+                                    <strong id="daily-key-value" style="letter-spacing: 0.5px;"></strong>
+                                    <button type="button" class="xp-btn" style="margin-left: 6px; margin-top: 0; padding: 1px 6px; font-size: 10px; cursor: pointer;" onclick="copyDailyKey()">Copiar</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -59,7 +67,7 @@
                         <div>
                             <div class="xp-card-title">Imagen Virtual QEMU <span class="xp-badge">QCOW2</span></div>
                             <p class="xp-card-desc">Disco virtual optimizado para arrancar directamente con <code>make run</code> o <code>tools/run-qemu.sh</code>.</p>
-                            <a class="xp-btn" href="https://www.dropbox.com/home?preview=SaturnOS-initrd.cpio">SaturnOS-x86_64.qcow2</a>
+                            <a class="xp-btn" href="../Source_Code/output/SaturnOS-x86_64.qcow2">SaturnOS-x86_64.qcow2</a>
                         </div>
                     </div>
                 </div>
@@ -81,7 +89,7 @@
                         <div>
                             <div class="xp-card-title">Initramfs y Núcleo</div>
                             <p class="xp-card-desc">Archivo CPIO inicial y kernel listos para pruebas de arranque directo.</p>
-                            <a class="xp-btn" href="https://www.dropbox.com/home?preview=SaturnOS-x86_64.qcow2">SaturnOS-initrd.cpio</a>
+                            <a class="xp-btn" href="../Source_Code/rootfs/boot/SaturnOS-initrd.cpio">SaturnOS-initrd.cpio</a>
                         </div>
                     </div>
                 </div>
@@ -95,6 +103,44 @@
         </div>
     </div>
 </div>
+<script>
+(function () {
+    var ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    function generateDayKey(year, month, day) {
+        var dayId = ((year * 10000) + (month * 100) + day) >>> 0;
+        var h1 = Math.imul((dayId ^ 0x5A7B9C3D) >>> 0, 2654435761) >>> 0;
+        var h2 = (Math.imul(dayId, 2246822519) ^ 0x9E3779B9) >>> 0;
+        var out = "";
+        for (var i = 0; i < 25; i++) {
+            if (i > 0 && (i % 5) === 0) out += "-";
+            h1 = (h1 ^ ((h1 << 13) >>> 0)) >>> 0;
+            h1 = (h1 ^ (h1 >>> 17)) >>> 0;
+            h1 = (h1 ^ ((h1 << 5) >>> 0)) >>> 0;
+            h2 = (Math.imul(h2, 1664525) + 1013904223) >>> 0;
+            var idx = ((h1 >>> (i & 15)) ^ h2) & 31;
+            out += ALPHA.charAt(idx);
+        }
+        return out;
+    }
+    window.showDailyKey = function () {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = now.getMonth() + 1;
+        var d = now.getDate();
+        var key = generateDayKey(y, m, d);
+        var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+        document.getElementById("daily-key-date").textContent = pad(d) + "/" + pad(m) + "/" + y;
+        document.getElementById("daily-key-value").textContent = key;
+        document.getElementById("daily-key-box").style.display = "block";
+    };
+    window.copyDailyKey = function () {
+        var val = document.getElementById("daily-key-value").textContent;
+        if (navigator.clipboard && val) {
+            navigator.clipboard.writeText(val);
+        }
+    };
+})();
+</script>
 </body>
 
 </html>
