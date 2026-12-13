@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="SaturnOS.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaturnOS - Acerca de</title>
+</head>
+
+<body>
+<div class="site-container">
+    <div class="header-container">
+        <div class="header-navigation">
+            <span class="slogan">Simple Rapido y eficiente.</span>
+            <ul class="navigation-links">
+                <li><a href="index.html">inicio</a></li>
+                <li><a href="downloads.html">descargas</a></li>
+                <li><a href="editions.html">ediciones</a></li>
+                <li><a class="active" href="about.html">acerca de</a></li>
+            </ul>
+        </div>
+        <div class="header">
+            <a href="index.html" class="logo">
+                <img src="SaturnOS.png" alt="Logo de SaturnOS">
+                <span class="logo-text">
+                    <span class="logo-title">SaturnOS</span>
+                    <span class="logo-subtitle">Beta Build b1.0 · x86_64</span>
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <div class="site-content-container">
+        <div class="site-content homepage">
+            <b class="product-page-header">¿Qué es SaturnOS?</b>
+            <p class="paragraph-indent">SaturnOS es un sistema operativo x86_64 Construido sobre el núcleo <strong>Linux</strong> junto con un entorno de ejecución propio <strong>Catbox</strong>. Combina un cargador nativo de binarios (<code>.BE</code>) y bibliotecas dinámicas (<code>.DDL</code>) con una interfaz de escritorio clásica inspirada en los sistemas de principios de los 2000.</p>
+
+            <b class="product-page-header">Arquitectura Gráfica y Servicios</b>
+            <p class="paragraph-indent">El subsistema gráfico separa el compositor DRM/KMS (<strong>Vidcom</strong>), el servidor de renderizado de ventanas con soporte de temas 9-slice (<strong>WRS</strong>), el shell de escritorio y barra de tareas (<strong>UIShell</strong>), además de servicios dedicados para registro binario (<strong>RegService</strong>), audio (<strong>sound_server</strong>), red (<strong>NETservice</strong>), dispositivos (<strong>pnp_service</strong>) y control de cuentas (<strong>UAC</strong>).</p>
+
+            <b class="product-page-header">Capturas del Sistema</b>
+            <div class="screenshot-preview-grid">
+                <a class="screenshot-preview" href="System_Screenshot.png" target="_blank">
+                    <img src="System_Screenshot.png" alt="Escritorio de SaturnOS">
+                    <span class="screenshot-preview-label">Capturas de pantalla del Escritorio de SaturnOS y algunas de sus aplicaciones</span>
+                </a>
+                <a class="screenshot-preview" href="User_Setup.png" target="_blank">
+                    <img src="User_Setup.png" alt="Configuración inicial FSE">
+                    <span class="screenshot-preview-label">Asistente de Primera Experiencia (FSE) te ayudara a dejar todo listo segun tu equipo y tus preferencias</span>
+                </a>
+            </div>
+
+            <b class="product-page-header">Aplicaciones Incluidas</b>
+            <ul class="changelog-list inside-list">
+                <li><strong>Sistema y Administración:</strong> Administrador de tareas (<code>taskmgr</code>), Visor de eventos (<code>eventvwr</code>), Servicios (<code>servman</code>), Editor del Registro (<code>regedit</code>), Configuración del sistema (<code>msconfig</code>) y Diagnóstico (<code>dxdiag</code>).</li>
+                <li><strong>Productividad y Utilidades:</strong> Explorador de archivos (<code>explorer</code>), Bloc de notas (<code>notepad</code>), Paint, Calculadora, Mapa de caracteres (<code>charmap</code>), Consola (<code>cmd</code> / <code>terminal</code>), Navegador <code>Telescope</code> y Reproductor <code>CatTape</code>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="site-footer-container">
+        <div class="site-footer">
+            © 2024-2026 Proyecto SaturnSO.
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

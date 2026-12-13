@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="SaturnOS.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaturnOS - Descargas</title>
+</head>
+
+<body>
+<div class="site-container">
+    <div class="header-container">
+        <div class="header-navigation">
+            <span class="slogan">Simple Rapido y eficiente.</span>
+            <ul class="navigation-links">
+                <li><a href="index.html">inicio</a></li>
+                <li><a class="active" href="downloads.html">descargas</a></li>
+                <li><a href="editions.html">ediciones</a></li>
+                <li><a href="about.html">acerca de</a></li>
+            </ul>
+        </div>
+        <div class="header">
+            <a href="index.html" class="logo">
+                <img src="SaturnOS.png" alt="Logo de SaturnOS">
+                <span class="logo-text">
+                    <span class="logo-title">SaturnOS</span>
+                    <span class="logo-subtitle">Beta Build b1.0 · x86_64</span>
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <div class="site-content-container">
+        <div class="site-content homepage">
+            <h1 style="margin-top: 10px;" class="homepage-section-header">Descargas</h1>
+            <p>Aquí encontrarás las imágenes compiladas y herramientas de despliegue para probar SaturnOS en QEMU o hardware real. Actualmente solo en arquitectura x86_64.</p>
+
+            <div class="alert warning">
+                <span><strong>Aviso:</strong> SaturnOS se encuentra actualmente en fase <strong>Beta (b1.0)</strong>. Recomendamos probarlo primero en máquina virtual (QEMU) antes de desplegarlo en equipos de uso constante.</span>
+            </div>
+
+            <div class="flex download-grid">
+                <div class="column">
+                    <b>Imágenes de Sistema</b>
+
+                    <div id="beta" class="xp-card">
+                        <img src="Installer.png" alt="Beta Build">
+                        <div>
+                            <div class="xp-card-title">SaturnOS Beta Build (b1.0) <span class="xp-badge">x86_64</span></div>
+                            <p class="xp-card-desc">Imagen del instalador completa.</p>
+                            <a class="xp-btn" href="../Source_Code/output/SaturnOS-x86_64.img">SaturnOS-x86_64.iso</a>
+                        </div>
+                    </div>
+
+                    <div id="qemu" class="xp-card">
+                        <img src="System_and_Performance.png" alt="QCOW2">
+                        <div>
+                            <div class="xp-card-title">Imagen Virtual QEMU <span class="xp-badge">QCOW2</span></div>
+                            <p class="xp-card-desc">Disco virtual optimizado para arrancar directamente con <code>make run</code> o <code>tools/run-qemu.sh</code>.</p>
+                            <a class="xp-btn" href="../Source_Code/output/SaturnOS-x86_64.qcow2">SaturnOS-x86_64.qcow2</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="column">
+                    <b>Herramientas y Despliegue</b>
+
+                    <div id="usb" class="xp-card">
+                        <img src="Removable_Drive.png" alt="USB Deploy">
+                        <div>
+                            <div class="xp-card-title">Despliegue en USB Booteable</div>
+                            <p class="xp-card-desc">Scripts para grabar la imagen en una memoria USB con GRUB 2.02 (BIOS/MBR y UEFI).</p>
+                            <a class="xp-btn" href="../Source_Code/deploy-to-usb.sh">deploy-to-usb.sh</a>
+                        </div>
+                    </div>
+
+                    <div class="xp-card">
+                        <img src="Other.png" alt="Initramfs">
+                        <div>
+                            <div class="xp-card-title">Initramfs y Núcleo</div>
+                            <p class="xp-card-desc">Archivo CPIO inicial y kernel listos para pruebas de arranque directo.</p>
+                            <a class="xp-btn" href="../Source_Code/rootfs/boot/SaturnOS-initrd.cpio">SaturnOS-initrd.cpio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="site-footer-container">
+        <div class="site-footer">
+            © 2024 2026 Proyecto de SaturnSO.
+        </div>
+    </div>
+</div>
+</body>
+
+</html>
